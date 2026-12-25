@@ -12,3 +12,6 @@ updates:
     ignore:
       - dependency-name: '*'
         update-types: ['version-update:semver-patch']
+      # Directus 12 requires a license
+      - dependency-name: 'directus'
+        update-types: ['version-update:semver-major']
