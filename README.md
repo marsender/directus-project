@@ -46,6 +46,16 @@ npx directus start
 
 Open the app in your browser http://localhost:8055/admin/login
 
+## Deploy to production
+
+On the server, as the user who runs pm2 (not root):
+
+```bash
+cmd/deploy.sh
+```
+
+[cmd/deploy.sh](cmd/deploy.sh) pulls `main`, stops the `directus-project` pm2 process, backs up the database (with a dated copy in `cmd/`, never deleted automatically), installs the packages with `npm ci`, applies the database migrations, starts Directus again, then checks that `/server/health` and `/admin/login` answer 200. Directus is down in between. It checks first that it does not run as root, that `.env_db_password` exists, that the repo has no local changes and that pm2 knows the `directus-project` process, and prints `STOP` otherwise. Then it stops at the first failing step and ends with `DEPLOY OK` or `DEPLOY FAILED`.
+
 ## Backup database
 
 ```bash
